@@ -1,0 +1,1 @@
+{"tramos":[{"origen":"A","destino":"B","tiempo_base_min":4},{"origen":"A","destino":"C","tiempo_base_min":2},{"origen":"C","destino":"B","tiempo_base_min":1},{"origen":"B","destino":"D","tiempo_base_min":5}]}
