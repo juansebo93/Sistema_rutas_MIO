@@ -1,0 +1,14 @@
+variable,importancia
+numericas__tiempo_base_min,0.9328377455538064
+numericas__trafico,0.05124267811528866
+numericas__ocupacion_pct,0.011477849764755554
+categoricas__clima_seco,0.0032575034992426404
+categoricas__clima_lluvia,0.0006844469454733339
+numericas__hora,0.0004821465090470881
+categoricas__dia_semana_lunes,1.6431319636099095e-05
+categoricas__dia_semana_sabado,1.1982927503484554e-06
+categoricas__dia_semana_domingo,0.0
+categoricas__dia_semana_miercoles,0.0
+categoricas__dia_semana_martes,0.0
+categoricas__dia_semana_jueves,0.0
+categoricas__dia_semana_viernes,0.0

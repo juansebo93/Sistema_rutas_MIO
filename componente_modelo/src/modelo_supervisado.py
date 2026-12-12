@@ -262,3 +262,97 @@ print("\nMEJORA DEL MODELO OPTIMIZADO")
 print("Reducción del MAE:", round(mejora_mae, 2), "%")
 print("Reducción del RMSE:", round(mejora_rmse, 2), "%")
 
+# Crear la ruta para guardar los resultados
+ruta_resultados = ruta_proyecto / "componente_modelo" / "resultados"
+ruta_resultados.mkdir(exist_ok=True)
+
+# Organizar los resultados de las predicciones
+tabla_predicciones = pd.DataFrame({
+    "id_escenario": grupos_test,
+    "tramo": datos.loc[X_test.index, "tramo"],
+    "tiempo_base": predicciones_base,
+    "tiempo_simulado": y_test,
+    "tiempo_predicho": predicciones,
+    "error": y_test - predicciones,
+    "error_absoluto": abs(y_test - predicciones)
+})
+
+# Guardar los resultados en CSV
+tabla_predicciones.to_csv(
+    ruta_resultados / "predicciones.csv",
+    index=False
+)
+
+print("\nPredicciones guardadas correctamente")
+print(tabla_predicciones.head())
+
+
+# Obtener los nombres de las variables transformadas
+nombres_variables = modelo_optimizado.named_steps[
+    "preprocesador"
+].get_feature_names_out()
+
+# Obtener la importancia de cada variable
+importancias = arbol_opt.feature_importances_
+
+# Organizar los resultados
+tabla_importancia = pd.DataFrame({
+    "variable": nombres_variables,
+    "importancia": importancias
+})
+
+# Ordenar de mayor a menor importancia
+tabla_importancia = tabla_importancia.sort_values(
+    by="importancia",
+    ascending=False
+)
+
+# Guardar los resultados
+tabla_importancia.to_csv(
+    ruta_resultados / "importancia_variables.csv",
+    index=False
+)
+
+print("\nIMPORTANCIA DE LAS VARIABLES")
+print(tabla_importancia)
+
+
+import matplotlib.pyplot as plt
+from sklearn.tree import plot_tree
+
+# Simplificar los nombres de las variables
+nombres_limpios = [
+    nombre.replace("numericas__", "")
+          .replace("categoricas__", "")
+    for nombre in nombres_variables
+]
+
+# Visualizar los primeros niveles del árbol
+plt.figure(figsize=(20, 10))
+
+plot_tree(
+    arbol_opt,
+    feature_names=nombres_limpios,
+    max_depth=3,
+    filled=True,
+    rounded=True,
+    fontsize=10,
+    precision=2
+)
+
+plt.title(
+    "Primeros niveles del árbol de regresión optimizado",
+    fontsize=18
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    ruta_resultados / "05_arbol_regresion.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("\nGráfica del árbol generada correctamente")
