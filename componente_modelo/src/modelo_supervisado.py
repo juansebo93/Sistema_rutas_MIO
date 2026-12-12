@@ -44,3 +44,118 @@ grupos = datos["id_escenario"]
 print("\nDimensiones de X:", X.shape)
 print("Dimensiones de y:", y.shape)
 print("Cantidad de grupos:", grupos.nunique())
+
+from sklearn.model_selection import GroupShuffleSplit
+
+# Separar los datos por escenarios
+division = GroupShuffleSplit(
+    n_splits=1,
+    test_size=0.20,
+    random_state=42
+)
+
+indice_train, indice_test = next(
+    division.split(X, y, groups=grupos)
+)
+
+# Datos de entrenamiento
+X_train = X.iloc[indice_train]
+y_train = y.iloc[indice_train]
+
+# Datos de prueba
+X_test = X.iloc[indice_test]
+y_test = y.iloc[indice_test]
+
+# Verificar la separación de escenarios
+grupos_train = grupos.iloc[indice_train]
+grupos_test = grupos.iloc[indice_test]
+
+print("\nRegistros de entrenamiento:", len(X_train))
+print("Registros de prueba:", len(X_test))
+print("Escenarios de entrenamiento:", grupos_train.nunique())
+print("Escenarios de prueba:", grupos_test.nunique())
+
+compartidos = set(grupos_train) & set(grupos_test)
+print("Escenarios compartidos:", len(compartidos))
+
+
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+
+# Separar las variables según su tipo
+categoricas = ["dia_semana", "clima"]
+
+numericas = [
+    "tiempo_base_min",
+    "hora",
+    "trafico",
+    "ocupacion_pct"
+]
+
+# Convertir las categorías en columnas numéricas
+preprocesador = ColumnTransformer(
+    transformers=[
+        ("categoricas", OneHotEncoder(handle_unknown="ignore"), categoricas),
+        ("numericas", "passthrough", numericas)
+    ]
+)
+
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.pipeline import Pipeline
+
+# Crear el árbol de regresión
+arbol = DecisionTreeRegressor(random_state=42)
+
+# Integrar el preprocesamiento y el modelo
+modelo = Pipeline([
+    ("preprocesador", preprocesador),
+    ("arbol", arbol)
+])
+
+# Entrenar el modelo con el 80 % de los datos
+modelo.fit(X_train, y_train)
+
+# Consultar las características del árbol entrenado
+arbol_entrenado = modelo.named_steps["arbol"]
+
+print("\nModelo entrenado correctamente")
+print("Profundidad del árbol:", arbol_entrenado.get_depth())
+print("Número de hojas:", arbol_entrenado.get_n_leaves())
+
+
+from sklearn.model_selection import GroupKFold, cross_validate
+
+# Dividir el entrenamiento en cinco grupos de validación
+validacion = GroupKFold(n_splits=5)
+
+# Definir las métricas de evaluación
+metricas = {
+    "MAE": "neg_mean_absolute_error",
+    "RMSE": "neg_root_mean_squared_error",
+    "R2": "r2"
+}
+
+# Evaluar el modelo inicial
+resultados_cv = cross_validate(
+    modelo,
+    X_train,
+    y_train,
+    groups=grupos_train,
+    cv=validacion,
+    scoring=metricas,
+    return_train_score=True
+)
+
+# Mostrar las métricas del modelo inicial
+print("\nRESULTADOS DEL MODELO INICIAL")
+
+print("\nEntrenamiento:")
+print("MAE:", round(-resultados_cv["train_MAE"].mean(), 4))
+print("RMSE:", round(-resultados_cv["train_RMSE"].mean(), 4))
+print("R2:", round(resultados_cv["train_R2"].mean(), 4))
+
+print("\nValidación cruzada:")
+print("MAE:", round(-resultados_cv["test_MAE"].mean(), 4))
+print("RMSE:", round(-resultados_cv["test_RMSE"].mean(), 4))
+print("R2:", round(resultados_cv["test_R2"].mean(), 4))
+
