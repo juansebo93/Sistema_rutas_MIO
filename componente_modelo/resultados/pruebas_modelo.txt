@@ -1,10 +1,4 @@
-﻿python : test_01_integridad_dataset (test_modelo.TestModelo.test_01_integridad_dataset) ... ok
-At line:1 char:1
-+ python -m unittest discover -s componente_modelo/tests -v 2>&1 | Out- ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (test_01_integri...dataset) ... ok:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+test_01_integridad_dataset (test_modelo.TestModelo.test_01_integridad_dataset) ... ok
 test_02_valores_faltantes (test_modelo.TestModelo.test_02_valores_faltantes) ... ok
 test_03_division_datos (test_modelo.TestModelo.test_03_division_datos) ... ok
 test_04_fuga_informacion (test_modelo.TestModelo.test_04_fuga_informacion) ... ok
@@ -16,6 +10,6 @@ test_09_mejora_r2 (test_modelo.TestModelo.test_09_mejora_r2) ... ok
 test_10_calculo_errores (test_modelo.TestModelo.test_10_calculo_errores) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.184s
+Ran 10 tests in 0.163s
 
 OK
