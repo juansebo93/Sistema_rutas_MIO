@@ -159,3 +159,106 @@ print("MAE:", round(-resultados_cv["test_MAE"].mean(), 4))
 print("RMSE:", round(-resultados_cv["test_RMSE"].mean(), 4))
 print("R2:", round(resultados_cv["test_R2"].mean(), 4))
 
+
+from sklearn.model_selection import GridSearchCV
+
+# Definir los valores que queremos evaluar
+parametros = {
+    "arbol__max_depth": [4, 6, 8, 10, 12, 15, None],
+    "arbol__min_samples_split": [2, 5, 10],
+    "arbol__min_samples_leaf": [1, 5, 10, 20, 50]
+}
+
+# Buscar la mejor combinación de hiperparámetros
+busqueda = GridSearchCV(
+    estimator=modelo,
+    param_grid=parametros,
+    scoring=metricas,
+    refit="MAE",
+    cv=validacion,
+    n_jobs=-1,
+    verbose=1,
+    return_train_score=True
+)
+
+# Ejecutar la búsqueda utilizando los escenarios
+busqueda.fit(X_train, y_train, groups=grupos_train)
+
+# Recuperar el mejor modelo
+modelo_optimizado = busqueda.best_estimator_
+
+print("\nMejores hiperparámetros:")
+print(busqueda.best_params_)
+
+print("\nMejor MAE de validación:")
+print(round(-busqueda.best_score_, 4))
+
+# Recuperar los resultados de la mejor combinación
+mejor_indice = busqueda.best_index_
+resultados = busqueda.cv_results_
+
+print("\nRESULTADOS DEL MODELO OPTIMIZADO")
+
+print("\nEntrenamiento:")
+print("MAE:", round(-resultados["mean_train_MAE"][mejor_indice], 4))
+print("RMSE:", round(-resultados["mean_train_RMSE"][mejor_indice], 4))
+print("R2:", round(resultados["mean_train_R2"][mejor_indice], 4))
+
+print("\nValidación cruzada:")
+print("MAE:", round(-resultados["mean_test_MAE"][mejor_indice], 4))
+print("RMSE:", round(-resultados["mean_test_RMSE"][mejor_indice], 4))
+print("R2:", round(resultados["mean_test_R2"][mejor_indice], 4))
+
+# Consultar la estructura del árbol optimizado
+arbol_opt = modelo_optimizado.named_steps["arbol"]
+
+print("\nProfundidad del árbol:", arbol_opt.get_depth())
+print("Número de hojas:", arbol_opt.get_n_leaves())
+
+from sklearn.metrics import (
+    mean_absolute_error,
+    root_mean_squared_error,
+    r2_score
+)
+
+# Predecir los tiempos de recorrido de los nuevos escenarios
+predicciones = modelo_optimizado.predict(X_test)
+
+# Calcular las métricas finales
+mae_final = mean_absolute_error(y_test, predicciones)
+rmse_final = root_mean_squared_error(y_test, predicciones)
+r2_final = r2_score(y_test, predicciones)
+
+print("\nEVALUACIÓN FINAL DEL MODELO OPTIMIZADO")
+
+print("MAE:", round(mae_final, 4))
+print("RMSE:", round(rmse_final, 4))
+print("R2:", round(r2_final, 4))
+
+print("Error absoluto promedio en segundos:",
+      round(mae_final * 60, 2))
+
+
+# Utilizar los tiempos originales como modelo de referencia
+predicciones_base = X_test["tiempo_base_min"]
+
+# Calcular las métricas de referencia
+mae_base = mean_absolute_error(y_test, predicciones_base)
+rmse_base = root_mean_squared_error(y_test, predicciones_base)
+r2_base = r2_score(y_test, predicciones_base)
+
+print("\nRESULTADOS DEL MODELO BASE")
+
+print("MAE:", round(mae_base, 4))
+print("RMSE:", round(rmse_base, 4))
+print("R2:", round(r2_base, 4))
+
+# Calcular la reducción porcentual de los errores
+mejora_mae = ((mae_base - mae_final) / mae_base) * 100
+mejora_rmse = ((rmse_base - rmse_final) / rmse_base) * 100
+
+print("\nMEJORA DEL MODELO OPTIMIZADO")
+
+print("Reducción del MAE:", round(mejora_mae, 2), "%")
+print("Reducción del RMSE:", round(mejora_rmse, 2), "%")
+
