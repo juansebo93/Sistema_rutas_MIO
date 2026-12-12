@@ -356,3 +356,27 @@ plt.savefig(
 plt.close()
 
 print("\nGráfica del árbol generada correctamente")
+
+
+# Guardar los escenarios utilizados en el entrenamiento
+escenarios_train = pd.DataFrame({
+    "id_escenario": grupos_train.unique()
+})
+
+# Guardar los escenarios utilizados en la prueba
+escenarios_test = pd.DataFrame({
+    "id_escenario": grupos_test.unique()
+})
+
+escenarios_train.to_csv(
+    ruta_resultados / "escenarios_train.csv",
+    index=False
+)
+
+escenarios_test.to_csv(
+    ruta_resultados / "escenarios_test.csv",
+    index=False
+)
+
+print("\nEscenarios guardados correctamente")
+
