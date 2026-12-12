@@ -1,0 +1,7 @@
+fuente,url,uso,limitacion
+Actividad 2,https://github.com/juansebo93/Sistema_rutas_MIO,Topologia completa y pesos verificados en data/red_ejemplo.py mediante terminal,Red didactica no operacion real del MIO
+Metro Cali - Busca Rutas,https://metrocali.gov.co/busca-rutas-mio/,Contexto de rutas y horarios,No se obtuvo historial etiquetado de tiempos por tramo
+Metro Cali - Datos Abiertos,https://indicadores-y-metas-del-pdm-2020-2023-metrocali.hub.arcgis.com/,Catalogo de rutas y paradas,No se obtuvo tabla conjunta de tiempos observados y condiciones operativas
+Palma Mendez y Marin Morales (2008),https://dialnet.unirioja.es/servlet/libro?codigo=370066,Referencia bibliografica del capitulo 17,Se verifico el indice pero no se consulto el texto completo
+scikit-learn,https://scikit-learn.org/stable/modules/tree.html,Fundamentos de arboles de decision y regresion,Referencia complementaria; no es fuente de observaciones
+Simulador propio,src/generar_dataset.py,Generacion reproducible de 12500 registros,No calibrado con mediciones del MIO

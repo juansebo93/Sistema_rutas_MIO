@@ -1,0 +1,17 @@
+OK | 12500 registros
+OK | 1250 escenarios
+OK | sin valores faltantes
+OK | sin duplicados completos
+OK | clave escenario-tramo unica
+OK | diez tramos por escenario
+OK | tramos y pesos originales
+OK | identificador de tramo coherente
+OK | hora entre 5 y 22
+OK | dia valido
+OK | trafico valido
+OK | ocupacion entre 0 y 100
+OK | clima valido
+OK | tiempo objetivo positivo y finito
+OK | condiciones compartidas coherentes
+OK | generacion reproducible
+Total: 16/16 controles aprobados

@@ -1,0 +1,12 @@
+variable,tipo,unidad_o_dominio,rol,descripcion,procedencia
+id_escenario,texto,E0001-E1250,agrupacion,Identifica diez tramos bajo condiciones comunes,Simulacion
+tramo,categorica,A-B / B-A / A-C / C-A / C-B / B-C / B-D / D-B / C-D / D-C,entrada opcional,Identificador del tramo dirigido,Actividad 2
+origen,categorica,A / A / B / C / D,metadato redundante,Estacion inicial,Actividad 2
+destino,categorica,A / B / C / D,metadato redundante,Estacion final,Actividad 2
+tiempo_base_min,entero,min,entrada,Peso fijo conocido antes del viaje,Actividad 2
+dia_semana,categorica,lunes a domingo,entrada,Dia de la semana sin fecha real,Simulacion
+hora,entero,5-22,entrada,Hora de salida hipotetica,Simulacion
+trafico,ordinal,0 bajo / 1 medio / 2 alto,entrada,Nivel estimado previo al viaje,Simulacion
+ocupacion_pct,decimal,0-100 %,entrada,Ocupacion estimada previa al viaje,Simulacion
+clima,categorica,seco / lluvia,entrada,Estado meteorologico supuesto,Simulacion
+tiempo_recorrido_min,decimal,min,objetivo,Tiempo de viaje simulado por tramo,Simulacion con ruido

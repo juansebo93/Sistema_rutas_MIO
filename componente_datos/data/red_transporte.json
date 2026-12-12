@@ -1,0 +1,63 @@
+{
+  "alcance": "Red didáctica completa de la Actividad 2: cinco conexiones bidireccionales, diez aristas dirigidas; E aislada. No representa el MIO real.",
+  "fuente": "data/red_ejemplo.py del repositorio Sistema_rutas_MIO, contenido verificado en terminal el 10 de diciembre de 2026.",
+  "estaciones": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "tramos": [
+    {
+      "origen": "A",
+      "destino": "B",
+      "tiempo_base_min": 4
+    },
+    {
+      "origen": "B",
+      "destino": "A",
+      "tiempo_base_min": 4
+    },
+    {
+      "origen": "A",
+      "destino": "C",
+      "tiempo_base_min": 2
+    },
+    {
+      "origen": "C",
+      "destino": "A",
+      "tiempo_base_min": 2
+    },
+    {
+      "origen": "C",
+      "destino": "B",
+      "tiempo_base_min": 1
+    },
+    {
+      "origen": "B",
+      "destino": "C",
+      "tiempo_base_min": 1
+    },
+    {
+      "origen": "B",
+      "destino": "D",
+      "tiempo_base_min": 5
+    },
+    {
+      "origen": "D",
+      "destino": "B",
+      "tiempo_base_min": 5
+    },
+    {
+      "origen": "C",
+      "destino": "D",
+      "tiempo_base_min": 10
+    },
+    {
+      "origen": "D",
+      "destino": "C",
+      "tiempo_base_min": 10
+    }
+  ]
+}
