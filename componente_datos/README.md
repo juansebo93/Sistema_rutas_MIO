@@ -1,12 +1,24 @@
-# Transporte masivo inteligente | Componente de datos
+# Transporte masivo inteligente: componente de datos
 
-**Actividad de aprendizaje supervisado — Persona 1: Juan Pablo Guerrero Patiño.**
+Actividad de aprendizaje supervisado de la asignatura Inteligencia Artificial (Corporación Universitaria Iberoamericana). Este componente prepara los datos con los que se entrena el árbol de regresión que estima el tiempo de recorrido de cada tramo de la red construida en la Actividad 2 (https://github.com/juansebo93/Sistema_rutas_MIO).
 
-Extensión académica de la Actividad 2 del equipo Guerrero Patiño y Borraez Vivas. La red es didáctica; no representa la operación del MIO. Se verificó data/red_ejemplo.py en la terminal del equipo: cinco conexiones bidireccionales, diez aristas dirigidas y E aislada. El repositorio consultado es https://github.com/juansebo93/Sistema_rutas_MIO. No se modificó el repositorio remoto.
+La red es didáctica y los datos son sintéticos: no representan la operación real del MIO de Cali.
 
-## Reproducción
+## Contenido
 
-Desde esta carpeta, Python 3.10 o posterior:
+| Ruta | Descripción |
+| --- | --- |
+| `data/red_transporte.json` | Cuatro tramos dirigidos de la Actividad 2 (A→B 4 min, A→C 2 min, C→B 1 min, B→D 5 min) |
+| `data/dataset_transporte.csv` | 5.000 registros: 1.250 escenarios de cuatro tramos, semilla 42 |
+| `src/generar_dataset.py` | Generación reproducible de la muestra |
+| `src/validar_dataset.py` | 16 controles de calidad; guarda el resultado en `resultados/validacion.txt` |
+| `src/analisis_exploratorio.py` y `analisis_exploratorio.ipynb` | Estadísticas descriptivas y gráficas |
+| `docs/descripcion_datos.pdf` | Fuentes, metodología, diccionario de datos, validación y análisis exploratorio (APA 7) |
+| `docs/mapa_conceptual.pdf` | Aprendizaje supervisado, árboles de decisión y su aplicación al proyecto |
+
+## Cómo ejecutar
+
+Desde esta carpeta, con Python 3.10 o posterior:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -15,35 +27,15 @@ python src/validar_dataset.py
 python src/analisis_exploratorio.py
 ```
 
-`data/dataset_transporte.csv`: 12.500 filas, 1.250 escenarios independientes de diez tramos. Semilla 42. `resultados/validacion.txt`: controles ejecutados. `docs/`: documentación, mapa, fuentes y guion. `analisis_exploratorio.ipynb`: cuaderno opcional con resultados.
+## Uso de los datos en el modelo
 
-## Contrato para Persona 2
-
-- Objetivo `y`: `tiempo_recorrido_min` (minutos). Nunca usarlo en X ni usar variables derivadas de él como entrada.
-- X recomendado: `tiempo_base_min`, `dia_semana`, `hora`, `trafico`, `ocupacion_pct`, `clima`. Opcional: `tramo` (redundante con tiempo base en esta red). `origen`, `destino` son metadatos redundantes. No usar `id_escenario` como predictor.
-- Separar 80/20 por grupos de `id_escenario` (GroupShuffleSplit, random_state=42), no por filas. Ajustar codificación y modelo solo con entrenamiento; usar GroupKFold para selección de hiperparámetros dentro del entrenamiento. Codificar categorías con OneHotEncoder(handle_unknown='ignore') dentro de Pipeline/ColumnTransformer. No usar el conjunto de prueba para ajustar hiperparámetros. Reportar MAE, RMSE, R² y comparar con `tiempo_base_min` como línea base en exactamente el mismo conjunto de prueba.
-- El tiempo de cada tramo es positivo; los cierres se conservan como reglas externas, no como tiempo cero. Si se integra Dijkstra, usar predicciones positivas por tramo y excluir aristas no disponibles. No sumar tiempos de rutas no existentes. Para rutas nuevas o reales no existe evidencia de generalización.
-- No se incluye entrenamiento, métricas predictivas ni pruebas del modelo: son responsabilidad de Persona 2. Los 16 controles son únicamente de calidad de datos.
-
-## Integración Git (sin sobrescribir Actividad 2)
-
-1. Abrir/clonar el repositorio del equipo, actualizar la rama de trabajo. La rama propia ya fue creada en la terminal.
-2. Copiar la carpeta `componente_datos` dentro del repositorio; ejecutar los tres comandos anteriores desde dicha carpeta y revisar archivos. La topología completa se verificó en el archivo Python original.
-3. Desde la raíz del repositorio, después de copiar:
-
-```bash
-git switch actividad-supervisada-datos
-git add componente_datos/data/red_transporte.json componente_datos/src/generar_dataset.py componente_datos/data/dataset_transporte.csv componente_datos/requirements.txt
-git commit -m "feat: generar muestra sintetica por tramo"
-git add componente_datos/src/validar_dataset.py componente_datos/src/analisis_exploratorio.py componente_datos/resultados componente_datos/analisis_exploratorio.ipynb
-git commit -m "test: validar y explorar datos de transporte"
-git add componente_datos/docs componente_datos/README.md
-git commit -m "docs: describir datos, fuentes y fundamentos"
-git push -u origin actividad-supervisada-datos
-```
-
-Crear la rama solo una vez (si ya existe, `git switch actividad-supervisada-datos`). Estos son ejemplos de commits a realizar tras revisar y comprender el trabajo, no commits ya realizados. Coordinar integración mediante pull request, invitar al tutor, grabar el video entre ambos y publicar el PDF final con enlaces. Usar los nombres y cuentas reales de quienes efectivamente revisen y desarrollen los aportes; respetar la política académica sobre herramientas de IA.
+- Variable objetivo: `tiempo_recorrido_min` (minutos). No usarla como entrada ni calcular variables a partir de ella.
+- Entradas sugeridas: `tiempo_base_min`, `dia_semana`, `hora`, `trafico`, `ocupacion_pct`, `clima`. `tramo` es opcional; `origen` y `destino` son redundantes; `id_escenario` no es un predictor.
+- Separar entrenamiento (80 %) y prueba (20 %) por grupos de `id_escenario` con `GroupShuffleSplit(random_state=42)`, no por filas.
+- Ajustar la codificación (`OneHotEncoder(handle_unknown="ignore")` dentro de un `Pipeline`) y los hiperparámetros solo con el entrenamiento, por ejemplo con `GroupKFold`.
+- Reportar MAE, RMSE y R², y compararlos con usar `tiempo_base_min` como predicción en el mismo conjunto de prueba.
+- Si las predicciones se usan como pesos en Dijkstra, los cierres de estaciones se siguen manejando con las reglas de disponibilidad y no como tiempos iguales a cero.
 
 ## Limitaciones
 
-Distribuciones y coeficientes elegidos con fines pedagógicos. No hay distancias verificadas, registros GPS, demanda medida ni fechas reales. No se afirma haber leído el texto completo del capítulo 17; se verificó su referencia bibliográfica y se usó documentación complementaria de árboles. Los patrones del EDA son consecuencia del simulador, no evidencia causal empírica.
+Las distribuciones y los coeficientes del simulador son supuestos pedagógicos que no se calibraron con datos reales, y la red no tiene distancias, ubicaciones ni fechas reales. El modelo entrenado con esta muestra puede aprender los patrones del simulador, pero no demuestra precisión sobre viajes reales del MIO.

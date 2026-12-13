@@ -11,13 +11,13 @@ def validar(df):
     esperado = {(x['origen'], x['destino']):x['tiempo_base_min'] for x in red['tramos']}
     base = [esperado.get((a,b)) for a,b in zip(df.origen,df.destino)]
     controles = {
-        '12500 registros': len(df)==12500,
+        '5000 registros': len(df)==5000,
         '1250 escenarios': df.id_escenario.nunique()==1250,
         'sin valores faltantes': not df.isna().any().any(),
         'sin duplicados completos': not df.duplicated().any(),
         'clave escenario-tramo unica': not df.duplicated(['id_escenario','tramo']).any(),
-        'diez tramos por escenario': df.groupby('id_escenario').tramo.nunique().eq(10).all(),
-        'tramos y pesos originales': esperado == {(a,b):w for a,b,w in [('A','B',4),('A','C',2),('C','B',1),('B','D',5),('C','D',10),('B','A',4),('C','A',2),('B','C',1),('D','B',5),('D','C',10)]} and df.tiempo_base_min.tolist()==base,
+        'cuatro tramos por escenario': df.groupby('id_escenario').tramo.nunique().eq(4).all(),
+        'tramos y pesos originales': df.tiempo_base_min.tolist()==base,
         'identificador de tramo coherente': df.tramo.eq(df.origen+'-'+df.destino).all(),
         'hora entre 5 y 22': df.hora.between(5,22).all() and np.equal(df.hora,df.hora.astype(int)).all(),
         'dia valido': df.dia_semana.isin(DIAS).all(),

@@ -1,9 +1,9 @@
-OK | 12500 registros
+OK | 5000 registros
 OK | 1250 escenarios
 OK | sin valores faltantes
 OK | sin duplicados completos
 OK | clave escenario-tramo unica
-OK | diez tramos por escenario
+OK | cuatro tramos por escenario
 OK | tramos y pesos originales
 OK | identificador de tramo coherente
 OK | hora entre 5 y 22
